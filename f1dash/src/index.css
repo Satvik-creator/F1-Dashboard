@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #0B0B14;
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* F1 Dash Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #15151E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38383F;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E10600;
+}
+
+/* Custom UI Elements */
+.f1-card {
+  @apply bg-f1-dark rounded-xl border border-white/5 overflow-hidden hover:border-f1-red/50 transition-all duration-300;
+}
+
+.f1-table-header {
+  @apply bg-[#1a1a24] text-white/60 text-xs font-bold uppercase tracking-wider py-3 px-4;
+}
+
+.f1-table-row {
+  @apply border-b border-white/5 hover:bg-white/5 transition-colors;
+}
+
+.f1-badge {
+  @apply px-2 py-1 rounded text-[10px] font-bold uppercase;
+}
