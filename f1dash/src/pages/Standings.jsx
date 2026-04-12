@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getDriverStandings } from '../api/api';
+import { getTeamColor } from '../utils/colors';
 import { 
   Trophy, 
   Users, 
@@ -60,7 +61,7 @@ const Standings = () => {
              <div>
                <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">P2</p>
                <h3 className="text-xl font-black italic uppercase">{standings[1]?.name || "N/A"}</h3>
-               <p className="text-[10px] text-white/40 uppercase font-bold">{standings[1]?.team || "N/A"}</p>
+               <p className="text-[10px] uppercase font-bold" style={{ color: getTeamColor(standings[1]?.team) }}>{standings[1]?.team || "N/A"}</p>
              </div>
              <div className="text-2xl font-black italic text-gray-400">{standings[1]?.points || 0} PTS</div>
           </div>
@@ -75,7 +76,7 @@ const Standings = () => {
              <div>
                <p className="text-[10px] font-black uppercase text-f1-red tracking-widest mb-1 italic">World Leader</p>
                <h3 className="text-3xl font-black italic uppercase tracking-tighter">{standings[0]?.name || "N/A"}</h3>
-               <p className="text-[10px] text-white/40 uppercase font-bold tracking-widest">{standings[0]?.team || "N/A"}</p>
+               <p className="text-[10px] uppercase font-bold tracking-widest" style={{ color: getTeamColor(standings[0]?.team) }}>{standings[0]?.team || "N/A"}</p>
              </div>
              <div className="flex items-end gap-2">
                <span className="text-4xl font-black italic text-f1-red">{standings[0]?.points || 0}</span>
@@ -93,7 +94,7 @@ const Standings = () => {
              <div>
                <p className="text-[10px] font-black uppercase text-orange-600 tracking-widest mb-1">P3</p>
                <h3 className="text-xl font-black italic uppercase">{standings[2]?.name || "N/A"}</h3>
-               <p className="text-[10px] text-white/40 uppercase font-bold">{standings[2]?.team || "N/A"}</p>
+               <p className="text-[10px] uppercase font-bold" style={{ color: getTeamColor(standings[2]?.team) }}>{standings[2]?.team || "N/A"}</p>
              </div>
              <div className="text-2xl font-black italic text-orange-600">{standings[2]?.points || 0} PTS</div>
           </div>
@@ -115,14 +116,14 @@ const Standings = () => {
           <tbody>
             {standings.map((driver, i) => (
               <tr key={i} className="f1-table-row group">
-                <td className="px-6 py-5 text-lg font-black italic text-white/20 group-hover:text-f1-red transition-colors">{i + 1}</td>
+                <td className="px-6 py-5 text-lg font-black italic text-white/20 group-hover:text-white transition-colors">{i + 1}</td>
                 <td className="px-6 py-5">
                    <div className="flex items-center gap-3">
-                     <div className="w-1 h-4 bg-f1-red rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                     <div className="w-1 h-4 rounded-full opacity-60 group-hover:opacity-100 transition-opacity" style={{ backgroundColor: getTeamColor(driver.team) }}></div>
                      <span className="text-sm font-black italic uppercase tracking-wider">{driver.name}</span>
                    </div>
                 </td>
-                <td className="px-6 py-5 text-[10px] text-white/60 font-bold uppercase tracking-widest">{driver.team}</td>
+                <td className="px-6 py-5 text-[10px] font-bold uppercase tracking-widest" style={{ color: getTeamColor(driver.team) }}>{driver.team}</td>
                 <td className="px-6 py-5 text-right font-black italic text-white group-hover:text-f1-red transition-colors text-lg">{driver.points}</td>
                 <td className="px-6 py-5">
                    <div className="flex justify-center">

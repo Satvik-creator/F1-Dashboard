@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getCalendar, getDriverStandings } from '../api/api';
+import { getTeamColor } from '../utils/colors';
 import { 
   Trophy, 
   Timer, 
@@ -156,10 +157,15 @@ const Dashboard = () => {
               </thead>
               <tbody>
                 {standings.map((driver, i) => (
-                  <tr key={i} className="f1-table-row">
+                  <tr key={i} className="f1-table-row group">
                     <td className="px-4 py-4 text-sm font-black italic">{driver.position}</td>
-                    <td className="px-4 py-4 text-sm font-bold uppercase italic">{driver.name}</td>
-                    <td className="px-4 py-4 text-[10px] text-white/60 font-bold uppercase tracking-tight">{driver.team}</td>
+                    <td className="px-4 py-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-1 h-3 rounded-full opacity-60 group-hover:opacity-100 transition-opacity" style={{ backgroundColor: getTeamColor(driver.team) }}></div>
+                        <span className="text-sm font-bold uppercase italic group-hover:text-white transition-colors">{driver.name}</span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-[10px] font-bold uppercase tracking-tight" style={{ color: getTeamColor(driver.team) }}>{driver.team}</td>
                     <td className="px-4 py-4 text-sm font-black text-right italic">{driver.points}</td>
                   </tr>
                 ))}

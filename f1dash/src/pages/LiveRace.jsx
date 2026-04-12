@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getLiveSimulation } from '../api/api';
+import { getTeamColor } from '../utils/colors';
 import { 
   Flag, 
   Map, 
@@ -120,11 +121,11 @@ const LiveRace = () => {
                       <div className="flex flex-col">
                         <span className="text-sm font-bold uppercase italic tracking-wide">{row.driver}</span>
                         <div className="w-full h-0.5 bg-f1-gray rounded-full mt-1 overflow-hidden">
-                          <div className="h-full bg-f1-red" style={{ width: `${Math.random() * 60 + 40}%` }}></div>
+                          <div className="h-full" style={{ width: `${Math.random() * 60 + 40}%`, backgroundColor: getTeamColor(row.team) }}></div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-[10px] text-white/60 font-bold uppercase tracking-tight">{row.team}</td>
+                    <td className="px-4 py-4 text-[10px] font-bold uppercase tracking-tight" style={{ color: getTeamColor(row.team) }}>{row.team}</td>
                     <td className="px-4 py-4 text-xs font-mono text-white/40">{row.grid}</td>
                     <td className="px-4 py-4">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${row.status === 'Finished' ? 'bg-green-500/10 text-green-500' : 'bg-f1-red/10 text-f1-red'}`}>

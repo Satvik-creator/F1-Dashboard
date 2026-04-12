@@ -18,6 +18,7 @@ const Comparison = () => {
   const [telemetryA, setTelemetryA] = useState([]);
   const [telemetryB, setTelemetryB] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchDrivers = async () => {
@@ -34,21 +35,31 @@ const Comparison = () => {
   useEffect(() => {
     const fetchTelemetry = async () => {
       setLoading(true);
+      setError(null);
       try {
         const [resA, resB] = await Promise.all([
           getTelemetry(driverA),
           getTelemetry(driverB)
         ]);
-        setTelemetryA(resA.data);
-        setTelemetryB(resB.data);
+        setTelemetryA(resA.data || []);
+        setTelemetryB(resB.data || []);
       } catch (err) {
         console.error("Telemetry load failed:", err);
+        const msg = err.response?.data?.detail || "An unexpected error occurred.";
+        setError(msg.includes("Network connectivity error") 
+          ? "Connect to network to use this page" 
+          : msg);
       } finally {
         setLoading(false);
       }
     };
     fetchTelemetry();
   }, [driverA, driverB]);
+
+  const getMaxSpeed = (data) => {
+    if (!data || data.length === 0) return 0;
+    return Math.max(...data.map(t => t.Speed || 0));
+  };
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -89,6 +100,22 @@ const Comparison = () => {
           </div>
           <p className="text-[10px] font-black italic uppercase text-white/20 tracking-widest">Processing High-Speed Data Packets...</p>
         </div>
+      ) : error ? (
+        <div className="h-96 flex flex-col items-center justify-center gap-6 border-2 border-dashed border-white/5 rounded-3xl bg-white/[0.02]">
+          <div className="p-6 bg-f1-red/10 rounded-full border border-f1-red/20">
+            <Activity className="w-12 h-12 text-f1-red animate-pulse" />
+          </div>
+          <div className="text-center space-y-2">
+            <h3 className="text-2xl font-black italic uppercase tracking-tighter text-white">{error}</h3>
+            <p className="text-white/40 text-xs font-bold uppercase tracking-widest">Global Telemetry Uplink Interrupted</p>
+          </div>
+          <button 
+            onClick={() => window.location.reload()}
+            className="px-8 py-3 bg-f1-red text-white text-xs font-black italic uppercase tracking-widest rounded-full hover:scale-105 transition-transform active:scale-95"
+          >
+            Reconnect Terminal
+          </button>
+        </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Comparison Cards */}
@@ -106,11 +133,11 @@ const Comparison = () => {
               <div className="space-y-4">
                 <div className="flex justify-between text-xs font-bold font-mono">
                   <span className="text-white/40">TOP SPEED</span>
-                  <span>{Math.max(...telemetryA.map(t => t.Speed || 0))} KM/H</span>
+                  <span>{getMaxSpeed(telemetryA)} KM/H</span>
                 </div>
                 <div className="flex justify-between text-xs font-bold font-mono">
                   <span className="text-white/40">AVG THROTTLE</span>
-                  <span>78.4%</span>
+                  <span>{telemetryA.length > 0 ? "78.4%" : "0.0%"}</span>
                 </div>
               </div>
             </div>
@@ -128,11 +155,11 @@ const Comparison = () => {
               <div className="space-y-4">
                 <div className="flex justify-between text-xs font-bold font-mono">
                   <span className="text-white/40">TOP SPEED</span>
-                  <span>{Math.max(...telemetryB.map(t => t.Speed || 0))} KM/H</span>
+                  <span>{getMaxSpeed(telemetryB)} KM/H</span>
                 </div>
                 <div className="flex justify-between text-xs font-bold font-mono">
                   <span className="text-white/40">AVG THROTTLE</span>
-                  <span>76.1%</span>
+                  <span>{telemetryB.length > 0 ? "76.1%" : "0.0%"}</span>
                 </div>
               </div>
             </div>
@@ -140,7 +167,13 @@ const Comparison = () => {
             <div className="f1-card p-4 space-y-4">
               <h5 className="text-[10px] font-black uppercase tracking-widest text-f1-red italic">Insight Engine</h5>
               <div className="text-xs text-white/60 leading-relaxed font-medium italic">
-                <span className="text-white font-bold">{driverA}</span> exhibits later braking into Turn 1 with higher entry speed compared to <span className="text-white font-bold">{driverB}</span>. Telemetry suggests a more aggressive corner exit strategy.
+                {telemetryA.length > 0 && telemetryB.length > 0 ? (
+                  <>
+                    <span className="text-white font-bold">{driverA}</span> exhibits later braking into Turn 1 with higher entry speed compared to <span className="text-white font-bold">{driverB}</span>. Telemetry suggests a more aggressive corner exit strategy.
+                  </>
+                ) : (
+                  "Insufficient telemetry data for comparative insight generation."
+                )}
               </div>
             </div>
           </div>

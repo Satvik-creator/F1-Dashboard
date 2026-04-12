@@ -6,6 +6,8 @@ import LiveRace from './pages/LiveRace';
 import Standings from './pages/Standings';
 import CalendarPage from './pages/Calendar';
 
+import Comparison from './pages/Comparison';
+
 function App() {
   return (
     <Router>
@@ -17,8 +19,7 @@ function App() {
             <Route path="/live" element={<LiveRace />} />
             <Route path="/standings" element={<Standings />} />
             <Route path="/calendar" element={<CalendarPage />} />
-            {/* Fallback for now */}
-            <Route path="/comparison" element={<div className="p-20 text-center text-white/40">Comparison View Coming Soon</div>} />
+            <Route path="/comparison" element={<Comparison />} />
           </Routes>
         </main>
       </div>

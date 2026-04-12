@@ -8,8 +8,23 @@ const api = axios.create({
 
 export const getCalendar = () => api.get('/calendar');
 export const getDriverStandings = () => api.get('/standings/drivers');
-export const getSessionInfo = (year, round, session) => api.get(`/session?year=${year}&round_num=${round}&session_type=${session}`);
-export const getTelemetry = (driver, year, round, session) => api.get(`/telemetry/${driver}?year=${year}&round_num=${round}&session_type=${session}`);
+
+export const getSessionInfo = (year, round, session) => {
+  const params = new URLSearchParams();
+  if (year) params.append('year', year);
+  if (round) params.append('round_num', round);
+  if (session) params.append('session_type', session);
+  return api.get(`/session?${params.toString()}`);
+};
+
+export const getTelemetry = (driver, year, round, session) => {
+  const params = new URLSearchParams();
+  if (year) params.append('year', year);
+  if (round) params.append('round_num', round);
+  if (session) params.append('session_type', session);
+  return api.get(`/telemetry/${driver}?${params.toString()}`);
+};
+
 export const getLiveSimulation = () => api.get('/live-simulation');
 
 export default api;

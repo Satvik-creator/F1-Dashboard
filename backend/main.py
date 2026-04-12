@@ -19,6 +19,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/health")
+async def health_check():
+    redis_status = "connected" if client.redis and client.redis.ping() else "disconnected"
+    return {
+        "status": "healthy",
+        "timestamp": datetime.now().isoformat(),
+        "services": {
+            "redis": redis_status,
+            "fastapi": "up"
+        }
+    }
+
 @app.get("/calendar")
 async def get_calendar():
     try:
@@ -38,14 +50,16 @@ async def get_session_info(year: int = 2026, round_num: int = 1, session_type: s
     try:
         return client.get_session_data(year, round_num, session_type)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        detail = "Network connectivity error. Please check your internet connection." if "getaddrinfo failed" in str(e) else str(e)
+        raise HTTPException(status_code=500, detail=detail)
 
 @app.get("/telemetry/{driver_abbr}")
 async def get_telemetry(driver_abbr: str, year: int = 2026, round_num: int = 1, session_type: str = 'R'):
     try:
         return client.get_telemetry(year, round_num, session_type, driver_abbr)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        detail = "Network connectivity error. Please check your internet connection." if "getaddrinfo failed" in str(e) else str(e)
+        raise HTTPException(status_code=500, detail=detail)
 
 @app.get("/live-simulation")
 async def live_simulation():
