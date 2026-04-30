@@ -32,8 +32,9 @@ const Sidebar = () => {
     const fetchNextRace = async () => {
       try {
         const res = await getCalendar();
-        const upcomingIdx = res.data.findIndex(r => r.status === 'upcoming');
-        setNextRace(upcomingIdx >= 0 ? res.data[upcomingIdx] : res.data[0]);
+        const calendarData = res.data?.data || res.data || [];
+        const upcomingIdx = calendarData.findIndex(r => r.status === 'upcoming');
+        setNextRace(upcomingIdx >= 0 ? calendarData[upcomingIdx] : calendarData[0]);
       } catch (err) {
         console.error("Failed to load next race for sidebar:", err);
       }

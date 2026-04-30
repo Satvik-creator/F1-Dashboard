@@ -18,7 +18,7 @@ const CalendarPage = () => {
     const fetchData = async () => {
       try {
         const res = await getCalendar();
-        setCalendar(res.data);
+        setCalendar(res.data?.data || res.data || []);
       } catch (err) {
         console.error("Calendar data load failed:", err);
       } finally {

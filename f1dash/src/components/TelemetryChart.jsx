@@ -20,6 +20,11 @@ const TelemetryChart = ({ data, driver }) => {
       </div>
     );
   }
+  // Preprocess data: convert boolean Brake to numeric 0/100
+  const chartData = data.map(d => ({
+    ...d,
+    Brake: typeof d.Brake === 'boolean' ? (d.Brake ? 100 : 0) : d.Brake
+  }));
 
   return (
     <div className="space-y-6">
@@ -33,7 +38,7 @@ const TelemetryChart = ({ data, driver }) => {
           <span className="text-[10px] font-bold uppercase tracking-widest text-[#5EEAD4]">{driver}</span>
         </div>
         <ResponsiveContainer width="100%" height="80%">
-          <AreaChart data={data}>
+          <AreaChart data={chartData}>
             <defs>
               <linearGradient id="speedGradient" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#E10600" stopOpacity={0.3}/>
@@ -77,7 +82,7 @@ const TelemetryChart = ({ data, driver }) => {
         <div className="f1-card p-4 h-64">
           <h5 className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-4 italic">Throttle Input %</h5>
           <ResponsiveContainer width="100%" height="80%">
-            <LineChart data={data}>
+            <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#FFFFFF05" vertical={false} />
               <XAxis dataKey="Distance" hide />
               <YAxis domain={[0, 100]} hide />
@@ -98,10 +103,10 @@ const TelemetryChart = ({ data, driver }) => {
         <div className="f1-card p-4 h-64">
           <h5 className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-4 italic">Brake Pressure</h5>
           <ResponsiveContainer width="100%" height="80%">
-            <LineChart data={data}>
+            <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#FFFFFF05" vertical={false} />
               <XAxis dataKey="Distance" hide />
-              <YAxis hide />
+              <YAxis domain={[0, 100]} hide />
               <Tooltip 
                 contentStyle={{ backgroundColor: '#15151E', border: '1px solid #FFFFFF10', fontSize: '10px' }}
               />

@@ -18,7 +18,7 @@ const Standings = () => {
     const fetchStandings = async () => {
       try {
         const res = await getDriverStandings();
-        setStandings(res.data);
+        setStandings(res.data?.data || res.data || []);
       } catch (err) {
         console.error("Standings data load failed:", err);
       } finally {

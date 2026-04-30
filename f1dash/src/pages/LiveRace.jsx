@@ -21,8 +21,13 @@ const LiveRace = () => {
     const fetchData = async () => {
       try {
         const res = await getLiveSimulation();
-        setData(res.data);
-        setError(null);
+        if (res.data && res.data.error) {
+          setError(res.data.error);
+          setData(null);
+        } else {
+          setData(res.data?.data || res.data);
+          setError(null);
+        }
       } catch (err) {
         console.error("Live simulation failed:", err);
         setError("Failed to load live data. Make sure backend is running.");
@@ -84,7 +89,7 @@ const LiveRace = () => {
           </div>
           <div className="f1-card px-4 py-2 flex flex-col items-center justify-center min-w-[120px]">
             <span className="text-[10px] text-white/40 font-bold uppercase mb-1">Leader</span>
-            <span className="text-xs font-black italic uppercase text-f1-red">{data.results[0]?.driver.split(' ').pop()}</span>
+            <span className="text-xs font-black italic uppercase text-f1-red">{data.results.length > 0 ? data.results[0].driver.split(' ').pop() : 'N/A'}</span>
           </div>
         </div>
       </header>
@@ -109,11 +114,11 @@ const LiveRace = () => {
                 </tr>
               </thead>
               <tbody>
-                {data.results.map((row, i) => (
+                {data.results?.map((row, i) => (
                   <tr key={i} className="f1-table-row">
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-black italic">{row.pos}</span>
+                        <span className="text-sm font-black italic">{row.position}</span>
                         {i < 3 && <div className={`w-1 h-1 rounded-full ${i === 0 ? 'bg-yellow-400' : i === 1 ? 'bg-gray-300' : 'bg-orange-600'}`}></div>}
                       </div>
                     </td>
@@ -126,7 +131,7 @@ const LiveRace = () => {
                       </div>
                     </td>
                     <td className="px-4 py-4 text-[10px] font-bold uppercase tracking-tight" style={{ color: getTeamColor(row.team) }}>{row.team}</td>
-                    <td className="px-4 py-4 text-xs font-mono text-white/40">{row.grid}</td>
+                    <td className="px-4 py-4 text-xs font-mono text-white/40">{row.grid_position}</td>
                     <td className="px-4 py-4">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${row.status === 'Finished' ? 'bg-green-500/10 text-green-500' : 'bg-f1-red/10 text-f1-red'}`}>
                         {row.status}
@@ -148,7 +153,7 @@ const LiveRace = () => {
               <h4 className="text-lg font-black italic uppercase">Race Control</h4>
             </div>
             <div className="f1-card max-h-[300px] overflow-y-auto p-4 space-y-4 scrollbar-thin">
-              {data.messages.length > 0 ? data.messages.map((msg, i) => (
+              {data.messages && data.messages.length > 0 ? data.messages.map((msg, i) => (
                 <div key={i} className="flex gap-3 text-sm animate-in fade-in slide-in-from-right-2 duration-300" style={{ animationDelay: `${i * 100}ms` }}>
                   <span className="text-f1-red font-bold font-mono">[{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}]</span>
                   <p className="text-white/80 leading-snug">{msg}</p>

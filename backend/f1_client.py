@@ -129,11 +129,20 @@ class F1Client:
                 "grid": int(row['GridPosition'])
             })
             
+        # Extract race control messages safely
+        messages = []
+        try:
+            rcm = session.race_control_messages
+            if rcm is not None and not rcm.empty:
+                messages = rcm['Message'].tolist()
+        except Exception:
+            messages = []
+
         result_data = {
             "event": session.event['EventName'],
             "session": session.name,
             "results": results,
-            "messages": [m['Message'] for m in session.race_control_messages] if hasattr(session, 'race_control_messages') else []
+            "messages": messages
         }
         
         if self.redis:

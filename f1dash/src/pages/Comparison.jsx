@@ -24,7 +24,7 @@ const Comparison = () => {
     const fetchDrivers = async () => {
       try {
         const res = await getDriverStandings();
-        setDrivers(res.data);
+        setDrivers(res.data?.data || res.data || []);
       } catch (err) {
         console.error("Failed to fetch drivers:", err);
       }
@@ -41,8 +41,8 @@ const Comparison = () => {
           getTelemetry(driverA),
           getTelemetry(driverB)
         ]);
-        setTelemetryA(resA.data || []);
-        setTelemetryB(resB.data || []);
+        setTelemetryA(resA.data?.data || (Array.isArray(resA.data) ? resA.data : []));
+        setTelemetryB(resB.data?.data || (Array.isArray(resB.data) ? resB.data : []));
       } catch (err) {
         console.error("Telemetry load failed:", err);
         const msg = err.response?.data?.detail || "An unexpected error occurred.";

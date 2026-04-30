@@ -24,15 +24,18 @@ const Dashboard = () => {
           getDriverStandings()
         ]);
         
-        const upcomingIdx = calRes.data.findIndex(r => r.status === 'upcoming');
-        const upcoming = calRes.data[upcomingIdx];
-        setNextRace(upcoming || calRes.data[0]);
+        const calendarData = calRes.data?.data || calRes.data || [];
+        const standingsData = standRes.data?.data || standRes.data || [];
+        
+        const upcomingIdx = calendarData.findIndex(r => r.status === 'upcoming');
+        const upcoming = calendarData[upcomingIdx];
+        setNextRace(upcoming || calendarData[0]);
         
         // Let's show upcoming races in the calendar list, plus maybe some recent ones or just start from upcoming
         const startIdx = upcomingIdx >= 0 ? Math.max(0, upcomingIdx - 1) : 0;
-        setCalendar(calRes.data.slice(startIdx, startIdx + 5));
+        setCalendar(calendarData.slice(startIdx, startIdx + 5));
         
-        setStandings(standRes.data.slice(0, 5));
+        setStandings(standingsData.slice(0, 5));
       } catch (err) {
         console.error("Dashboard data load failed:", err);
       } finally {
